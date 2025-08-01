@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎮 Codenames - Multiplayer Game
 
-## Getting Started
+Um jogo de dedução em equipe desenvolvido com Next.js, TypeScript e Firebase.
 
-First, run the development server:
+## 🚀 Como rodar o projeto
+
+1. **Clone e instale as dependências:**
+
+```bash
+npm install
+```
+
+2. **Configure o Firebase:**
+
+   - Crie um projeto no [Firebase Console](https://console.firebase.google.com/)
+   - Ative Firestore Database
+   - Ative Authentication (opcional)
+   - Copie as credenciais para `src/lib/firebase.ts`
+
+3. **Rode em desenvolvimento:**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. **Acesse:** [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Estrutura do Projeto
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├── app/                  # App Router (Next.js 13+)
+│   ├── layout.tsx       # Layout principal
+│   ├── page.tsx         # Página inicial
+│   ├── lobby/           # Criar sala
+│   ├── join/            # Entrar em sala
+│   ├── game/[roomId]/   # Jogo (rota dinâmica)
+│   └── api/rooms/       # API Routes
+├── components/
+│   ├── ui/              # Componentes básicos (Button, Input, Card)
+│   └── game/            # Componentes do jogo
+├── lib/
+│   ├── firebase.ts      # Configuração Firebase
+│   ├── utils.ts         # Utilitários gerais
+│   └── game-logic.ts    # Lógica do jogo
+├── types/
+│   └── game.ts          # TypeScript types
+└── globals.css          # Estilos globais
+```
 
-## Learn More
+## 🎯 Roadmap de Desenvolvimento
 
-To learn more about Next.js, take a look at the following resources:
+### ✅ Dia 1 - Setup & Fundação (31/07)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- [x] Estrutura Next.js + TypeScript
+- [x] Componentes UI básicos
+- [x] Layout e páginas principais
+- [x] Tipos TypeScript
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 🔄 Próximos passos (Dias 2-7)
 
-## Deploy on Vercel
+- [ ] Integração Firebase real
+- [ ] Sistema de salas multiplayer
+- [ ] Lógica completa do jogo
+- [ ] Interface polida
+- [ ] Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🛠️ Tecnologias
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Next.js 14+** - Framework React
+- **TypeScript** - Tipagem estática
+- **Tailwind CSS** - Estilização
+- **Firebase** - Backend (Firestore + Auth)
+- **Vercel** - Deploy
+
+## 🎮 Como Jogar
+
+1. **Criar ou entrar em uma sala**
+2. **Formar equipes:** Azul vs Vermelho
+3. **Roles:** Spymaster (vê as cores) + Operatives
+4. **Objetivo:** Encontrar todos os agentes da sua equipe
+5. **Cuidado:** Evite o assassino!
+
+## 📝 Todo
+
+- [ ] Instalar Firebase SDK
+- [ ] Configurar Firestore rules
+- [ ] Implementar autenticação
+- [ ] Sistema de chat
+- [ ] Animações
+- [ ] PWA
+- [ ] Testes
+
+## 🚀 Deploy
+
+```bash
+npm run build
+npm run start
+```
+
+Ou deploy automático no Vercel conectando o repositório GitHub.
